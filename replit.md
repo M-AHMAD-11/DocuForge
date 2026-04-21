@@ -24,4 +24,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
+## Artifacts
+
+- **api-server** (`/api`): Express 5 API. Hosts `POST /api/generate` for DocuForge AI documentation generation via Gemini (`gemini-2.5-flash`), with a rich Markdown template fallback when AI is unavailable.
+- **docuforge** (`/`): React + Vite + Tailwind v4 frontend (DocuForge AI). Lets users describe a project, generates a 20-section enterprise spec, and exports to PDF (jspdf + autotable), Word (docx + file-saver), and Markdown.
+- **mockup-sandbox** (`/__mockup`): design previews.
+
+## AI Integration
+
+Gemini access via `@workspace/integrations-gemini-ai` (wraps `@google/genai`). Requires `AI_INTEGRATIONS_GEMINI_BASE_URL` and `AI_INTEGRATIONS_GEMINI_API_KEY`.
+
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
